@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sea Battle - نبرد دریایی</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>نبرد دریایی</h1>
+        </header>
+
+        <div id="game-boards">
+            <div class="player-board">
+                <h2>صفحه شما</h2>
+                <div id="player-grid" class="grid"></div>
+            </div>
+            <div class="opponent-board">
+                <h2>صفحه حریف</h2>
+                <div id="opponent-grid" class="grid"></div>
+            </div>
+        </div>
+
+        <div id="game-info">
+            <p id="turn-info">نوبت شما برای چیدن کشتی‌ها</p>
+            <p id="info"></p>
+        </div>
+
+        <div id="ship-placement-container">
+            <h3>کشتی‌های خود را بچینید</h3>
+            <div id="ship-dock" class="ship-dock">
+                <!-- Ships will be added here by JS -->
+            </div>
+            <button id="rotate-button">چرخش کشتی</button>
+            <button id="start-button" disabled>شروع بازی</button>
+        </div>
+
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal-backdrop hidden">
+        <div class="modal">
+            <h2 id="game-over-message"></h2>
+            <button id="rematch-button">بازی مجدد</button>
+        </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorial-modal" class="modal-backdrop">
+        <div class="modal">
+            <h2>به نبرد دریایی خوش آمدید!</h2>
+            <p><strong>قوانین بازی:</strong></p>
+            <ul>
+                <li>کشتی‌های خود را در صفحه سمت راست بچینید. برای این کار، کشتی را بکشید و در صفحه رها کنید.</li>
+                <li>برای چرخش کشتی انتخاب شده، از دکمه "چرخش کشتی" استفاده کنید.</li>
+                <li>کشتی‌ها نباید به یکدیگر بچسبند (حتی از گوشه‌ها).</li>
+                <li>پس از چیدن تمام کشتی‌ها، دکمه "شروع بازی" فعال می‌شود.</li>
+                <li>در نوبت خود، به یکی از خانه‌های صفحه حریف شلیک کنید.</li>
+                <li>اگر به کشتی بزنید (💥)، دوباره نوبت شماست. اگر به آب بزنید (💧)، نوبت به حریف می‌رسد.</li>
+                <li>اولین کسی که تمام کشتی‌های حریف را غرق کند، برنده است!</li>
+            </ul>
+            <button id="close-tutorial-button">فهمیدم، شروع کن!</button>
+        </div>
+    </div>
+
+    <!-- Audio Files -->
+    <audio id="shot-sound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3" preload="auto"></audio>
+    <audio id="hit-sound" src="https://www.soundjay.com/buttons/sounds/button-20.mp3" preload="auto"></audio>
+    <audio id="miss-sound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3" preload="auto"></audio>
+    <audio id="sink-sound" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" preload="auto"></audio>
+    <audio id="win-sound" src="https://www.soundjay.com/misc/sounds/magic-chime-01.mp3" preload="auto"></audio>
+    <audio id="lose-sound" src="https://www.soundjay.com/misc/sounds/fail-trombone-01.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

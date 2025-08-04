@@ -1,0 +1,205 @@
+:root {
+    --grid-size: 10;
+    --cell-size: min(4.2vw, 35px);
+    --grid-gap: 2px;
+    --board-bg: #1e90ff; /* DodgerBlue */
+    --water-color: #a2d2ff;
+    --ship-color: #6c757d; /* Gray */
+    --ship-hit-color: #e63946; /* Red */
+    --miss-color: #4f772d; /* Dark Green */
+    --font-family: 'Vazirmatn', sans-serif;
+    --text-color: #f8f9fa;
+    --container-bg: #0a192f;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--container-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+#game-container {
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--board-bg);
+    margin-bottom: 20px;
+}
+
+#game-boards {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.player-board, .opponent-board {
+    border: 3px solid transparent;
+    border-radius: 8px;
+    padding: 10px;
+    transition: border-color 0.3s ease-in-out;
+}
+
+.player-board.active-player, .opponent-board.active-player {
+    border-color: var(--board-bg);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size), var(--cell-size));
+    grid-template-rows: repeat(var(--grid-size), var(--cell-size));
+    gap: var(--grid-gap);
+    background-color: var(--board-bg);
+    border: 2px solid var(--board-bg);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: var(--water-color);
+    border-radius: 2px;
+    font-size: calc(var(--cell-size) * 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#opponent-grid .cell:hover {
+    background-color: #bde0fe;
+    cursor: pointer;
+}
+
+.cell.ship { background-color: var(--ship-color); }
+.cell.hit { background-color: var(--ship-hit-color); }
+.cell.miss { background-color: var(--water-color); }
+.cell.sunk { background-color: #343a40; } /* Darker gray for sunk */
+
+/* Markers for hit/miss */
+.cell.hit::after { content: '💥'; }
+.cell.miss::after { content: '💧'; }
+
+
+#game-info {
+    margin: 20px 0;
+    font-size: 1.2rem;
+}
+
+#ship-placement-container {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.ship-dock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.ship {
+    display: flex;
+    cursor: grab;
+}
+
+.ship-part {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: var(--ship-color);
+    border: 1px solid var(--board-bg);
+}
+
+.ship.dragging {
+    opacity: 0.5;
+}
+.ship.placed {
+    display: none; /* Hide from dock once placed */
+}
+
+/* Class for the ship being dragged */
+.dragging {
+    position: absolute;
+    pointer-events: none; /* Allows drop event to fire on element below */
+    z-index: 1000;
+}
+
+button {
+    font-family: var(--font-family);
+    padding: 10px 20px;
+    font-size: 1rem;
+    background-color: var(--board-bg);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #1c7ed6;
+}
+
+button:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* Modal styles */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal {
+    background-color: var(--container-bg);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--board-bg);
+    width: 90%;
+    max-width: 500px;
+    text-align: right;
+}
+
+.modal h2 {
+    margin-top: 0;
+}
+
+.modal ul {
+    list-style-type: '✅ ';
+    padding-right: 20px;
+}
+
+.modal button {
+    margin-top: 20px;
+    float: left;
+}
+
+.hidden {
+    display: none;
+}
